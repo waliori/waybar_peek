@@ -42,6 +42,9 @@ class WaybarPeek:
             # When disabled, always show the bar
             self.set_waybar_visible(True)
             self.last_visibility = True
+        else:
+            # When re-enabled, force state recalculation
+            self.last_visibility = None
 
     def hypr_query(self, cmd: str) -> str:
         """Query Hyprland via socket"""
