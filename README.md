@@ -10,8 +10,14 @@ A lightweight Python utility that automatically shows/hides Waybar in Hyprland b
 - **Peek on hover**: Move cursor to top edge to reveal the bar
 - **Toggle on/off**: Keybind to enable/disable auto-hide
 - **Multi-monitor support**: Works correctly across multiple displays
-- **Lightweight**: Pure Python, no external dependencies
+- **Lightweight**: Pure Python, no external dependencies (~14MB RAM, 0% CPU)
 - **Hyprland native**: Communicates directly via Hyprland's Unix socket
+
+## Resource Usage
+
+Minimal footprint - runs efficiently in the background:
+
+![Resource Usage](resources.png)
 
 ## How It Works
 
