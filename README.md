@@ -76,6 +76,25 @@ PIXEL_THRESHOLD_HIDE = 50    # Pixels to move down before hiding (default: 50)
 POLL_INTERVAL = 0.1          # Polling interval in seconds (default: 0.1)
 ```
 
+## Toggle Auto-Hide
+
+Toggle auto-hide on/off with `SIGHUP`:
+
+```bash
+pkill -HUP -f waybar_peek   # Toggle auto-hide on/off
+```
+
+When disabled, the bar stays permanently visible.
+
+### Hyprland Keybind
+
+Add to your `hyprland.conf` or `keybinds.conf`:
+
+```bash
+# Toggle waybar auto-hide (e.g., SUPER + B)
+bind = $mainMod, B, exec, pkill -HUP -f waybar_peek
+```
+
 ## Manual Control
 
 You can manually show/hide waybar with signals:

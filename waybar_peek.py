@@ -2,6 +2,8 @@
 """
 Waybar Peek - Auto-hide for Hyprland (Multi-monitor)
 Shows waybar when cursor is at top edge, hides when workspace has windows.
+
+Toggle auto-hide: pkill -HUP -f waybar_peek
 """
 
 import json
@@ -25,6 +27,21 @@ class WaybarPeek:
         self.cursor_at_top = False
         self.last_visibility = None
         self.waybar_pid = None
+        self.enabled = True  # Auto-hide enabled by default
+
+        # Setup signal handler for toggle
+        signal.signal(signal.SIGHUP, self.toggle_handler)
+
+    def toggle_handler(self, signum, frame):
+        """Handle SIGHUP to toggle auto-hide on/off"""
+        self.enabled = not self.enabled
+        status = "enabled" if self.enabled else "disabled"
+        print(f"Auto-hide {status}")
+
+        if not self.enabled:
+            # When disabled, always show the bar
+            self.set_waybar_visible(True)
+            self.last_visibility = True
 
     def hypr_query(self, cmd: str) -> str:
         """Query Hyprland via socket"""
@@ -128,8 +145,9 @@ class WaybarPeek:
 
     def run(self):
         """Main loop"""
-        print(f"waybar-peek started")
+        print(f"waybar-peek started (PID: {os.getpid()})")
         print(f"Socket: {self.socket_path}")
+        print(f"Toggle auto-hide: pkill -HUP -f waybar_peek")
 
         # Initial state
         windows_opened = self.check_windows()
@@ -137,6 +155,11 @@ class WaybarPeek:
 
         while True:
             try:
+                # Skip auto-hide logic if disabled
+                if not self.enabled:
+                    time.sleep(POLL_INTERVAL)
+                    continue
+
                 # Check cursor position
                 new_cursor_at_top = self.is_cursor_at_top()
                 if new_cursor_at_top != self.cursor_at_top:
