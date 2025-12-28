@@ -6,6 +6,7 @@ A lightweight Python utility that automatically shows/hides Waybar in Hyprland b
 
 - **Auto-hide**: Waybar hides when windows are open on the workspace
 - **Peek on hover**: Move cursor to top edge to reveal the bar
+- **Toggle on/off**: Keybind to enable/disable auto-hide
 - **Multi-monitor support**: Works correctly across multiple displays
 - **Lightweight**: Pure Python, no external dependencies
 - **Hyprland native**: Communicates directly via Hyprland's Unix socket
@@ -91,8 +92,8 @@ When disabled, the bar stays permanently visible.
 Add to your `hyprland.conf` or `keybinds.conf`:
 
 ```bash
-# Toggle waybar auto-hide (e.g., SUPER + B)
-bind = $mainMod, B, exec, pkill -HUP -f waybar_peek
+# Toggle waybar auto-hide
+bind = SUPERSHIFT, W, exec, pkill -HUP -f waybar_peek
 ```
 
 ## Manual Control
