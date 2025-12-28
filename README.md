@@ -2,6 +2,8 @@
 
 A lightweight Python utility that automatically shows/hides Waybar in Hyprland based on cursor position and window state.
 
+![Demo](demo.gif)
+
 ## Features
 
 - **Auto-hide**: Waybar hides when windows are open on the workspace
@@ -30,7 +32,7 @@ A lightweight Python utility that automatically shows/hides Waybar in Hyprland b
 
 ```bash
 # Clone or download
-git clone https://github.com/YOUR_USERNAME/waybar-peek.git
+git clone https://github.com/waliori/waybar-peek.git
 cd waybar-peek
 
 # Copy to your Hyprland scripts
