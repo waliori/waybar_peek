@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 Waybar Peek - Auto-hide for Hyprland (Multi-monitor)
 Shows waybar when cursor is at top edge, hides when workspace has windows.
@@ -14,15 +13,20 @@ import time
 from pathlib import Path
 
 # Configuration
-PIXEL_THRESHOLD = 5          # Show bar when within 5px of top
-PIXEL_THRESHOLD_HIDE = 50    # Hide when cursor goes below 50px
-POLL_INTERVAL = 0.1          # Poll every 100ms
+PIXEL_THRESHOLD = 5  # Show bar when within 5px of top
+PIXEL_THRESHOLD_HIDE = 50  # Hide when cursor goes below 50px
+POLL_INTERVAL = 0.1  # Poll every 100ms
+
 
 class WaybarPeek:
     def __init__(self):
-        self.xdg_runtime = os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
+        self.xdg_runtime = os.environ.get(
+            "XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"
+        )
         self.hypr_sig = os.environ.get("HYPRLAND_INSTANCE_SIGNATURE", "")
-        self.socket_path = f"{self.xdg_runtime}/hypr/{self.hypr_sig}/.socket.sock"
+        self.socket_path = (
+            f"{self.xdg_runtime}/hypr/{self.hypr_sig}/.socket.sock"
+        )
 
         self.cursor_at_top = False
         self.last_visibility = None
@@ -141,7 +145,9 @@ class WaybarPeek:
                 local_y = cursor_y - my
 
                 # Use different thresholds based on current state
-                threshold = PIXEL_THRESHOLD_HIDE if self.cursor_at_top else PIXEL_THRESHOLD
+                threshold = PIXEL_THRESHOLD
+                if self.cursor_at_top:
+                    threshold = PIXEL_THRESHOLD_HIDE
                 return local_y <= threshold
 
         return False
@@ -150,7 +156,7 @@ class WaybarPeek:
         """Main loop"""
         print(f"waybar-peek started (PID: {os.getpid()})")
         print(f"Socket: {self.socket_path}")
-        print(f"Toggle auto-hide: pkill -HUP -f waybar_peek")
+        print("Toggle auto-hide: pkill -HUP -f waybar_peek")
 
         # Initial state
         windows_opened = self.check_windows()
@@ -187,6 +193,7 @@ class WaybarPeek:
             except Exception as e:
                 print(f"Error: {e}")
                 time.sleep(1)
+
 
 if __name__ == "__main__":
     app = WaybarPeek()
