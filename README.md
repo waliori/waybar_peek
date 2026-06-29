@@ -38,10 +38,11 @@ Minimal footprint - runs efficiently in the background:
 
 ```bash
 # Clone or download
-git clone https://github.com/waliori/waybar-peek.git
-cd waybar-peek
+git clone https://github.com/waliori/waybar_peek.git
+cd waybar_peek
 
 # Copy to your Hyprland scripts
+mkdir -p ~/.config/hypr/scripts/
 cp waybar_peek.py ~/.config/hypr/scripts/
 chmod +x ~/.config/hypr/scripts/waybar_peek.py
 ```
